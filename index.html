@@ -46,8 +46,6 @@ a{color:inherit}
 .ms-pane.img-yel{background:var(--yel)}
 .ms-pane.img-yel{container-type:inline-size}
 .ms-pane.img-teal{background:var(--teal);container-type:inline-size}
-.ms-pane>img.pos-low{position:absolute;width:100%;height:auto;left:0;top:calc(50% - 88.5cqw);object-fit:fill}
-.ms-pane>img.big-machine{position:absolute;width:130%;max-width:none;height:auto;left:50%;transform:translateX(-50%);top:calc(50% - 123.5cqw);object-fit:fill}
 .ms-txt .ms-sub{font-size:clamp(20px,1.85vw,30px);font-weight:400;line-height:1.3;opacity:.72;max-width:36ch}
 .ms-txt p{margin:0 0 12px;font-size:clamp(17px,1.35vw,20px);line-height:1.5}
 .ms-txt ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:9px}
@@ -57,6 +55,11 @@ a{color:inherit}
 .has-foam .foam{position:absolute;left:0;right:0;bottom:0;pointer-events:none}
 .has-foam .foam svg{display:block;width:100%;height:100%}
 .has-foam .ms-txt{position:relative;z-index:1}
+.douche-pane .foam-r{position:absolute;left:0;bottom:0;pointer-events:none;z-index:0}
+.douche-pane .foam-r svg{display:block;width:100%;height:100%}
+.ms-pane>img.douche{position:absolute;right:0;bottom:0;z-index:1;object-fit:fill;max-width:none}
+.has-foam{padding-bottom:var(--foam,0)}
+.ms-pane>img.fitimg{position:absolute;max-width:none;object-fit:fill}
 .ms-dots{position:absolute;right:22px;top:50%;transform:translateY(-50%);display:grid;gap:12px;z-index:3}
 .ms-dots button{width:14px;height:14px;border-radius:50%;border:2px solid #fff;background:rgba(22,48,46,.25);box-shadow:0 0 0 1.5px rgba(22,48,46,.5);padding:0;cursor:pointer}
 .ms-dots button[aria-current="true"]{background:#fff}
@@ -425,7 +428,7 @@ footer a:hover{color:var(--foam)}
             <h2 id="t-ms">Station de lavage pour chiens en libre-service</h2>
             <p class="ms-sub">Écran tactile, suivi du lavage,<br>cycle de 10&nbsp;minutes</p>
           </div></div>
-          <div class="ms-pane img-teal"><img class="pos-low" src="assets/ecrans.png" alt="Les écrans de l'interface tactile de la station" loading="lazy"></div>
+          <div class="ms-pane img-teal"><img class="fitimg" data-box="148,387,649,1029" data-fill=".8,.84" src="assets/ecrans.png" alt="Les écrans de l'interface tactile de la station" loading="lazy"></div>
           <div class="ms-pane t-yel has-foam"><div class="foam" aria-hidden="true"></div><div class="ms-txt">
             <h3>Douchette pistolet de pulvérisation</h3>
             <p class="ms-sub">Eau, shampoing, solution antiparasites</p>
@@ -436,12 +439,12 @@ footer a:hover{color:var(--foam)}
       <div class="ms-col right">
         <div class="ms-rail">
           
-          <div class="ms-pane img-yel"><img style="object-position:50% 100%" src="assets/machine-1.jpg" alt="La douchette de la station de lavage" loading="lazy"></div>
+          <div class="ms-pane img-yel douche-pane"><div class="foam foam-r" aria-hidden="true"></div><img class="douche" src="assets/machine-1.jpg" alt="La douchette de la station de lavage" loading="lazy"></div>
           <div class="ms-pane t-teal"><div class="ms-txt">
             <h3>Sélectionnez votre forfait de lavage</h3>
             <p class="ms-sub">Contrôlez les étapes du lavage, ajoutez du temps ou mettez la session en pause</p>
           </div></div>
-          <div class="ms-pane img-yel"><img class="big-machine" src="assets/machine-3.jpg" alt="La station de lavage pour chiens en libre-service" loading="lazy"></div>
+          <div class="ms-pane img-yel"><img class="fitimg" data-box="135,520,665,1000" data-fill=".86,.78" src="assets/machine-3.jpg" alt="La station de lavage pour chiens en libre-service" loading="lazy"></div>
         </div>
       </div>
       <nav class="ms-dots" aria-label="Étapes de la présentation"></nav>
@@ -454,12 +457,12 @@ footer a:hover{color:var(--foam)}
       <h2>Station de lavage pour chiens en libre-service</h2>
       <p class="ms-sub">Écran tactile, suivi du lavage,<br>cycle de 10&nbsp;minutes</p>
     </div></div>
-    <div class="ms-pane img-yel mob-img"><img class="big-machine" src="assets/machine-3.jpg" alt="La station de lavage pour chiens en libre-service" loading="lazy"></div>
+    <div class="ms-pane img-yel mob-img"><img class="fitimg" data-box="135,520,665,1000" data-fill=".86,.78" src="assets/machine-3.jpg" alt="La station de lavage pour chiens en libre-service" loading="lazy"></div>
     <div class="ms-pane t-teal"><div class="ms-txt">
       <h3>Sélectionnez votre forfait de lavage</h3>
       <p class="ms-sub">Contrôlez les étapes du lavage, ajoutez du temps ou mettez la session en pause</p>
     </div></div>
-    <div class="ms-pane img-teal mob-img"><img class="pos-low" src="assets/ecrans.png" alt="Les écrans de l'interface tactile de la station" loading="lazy"></div>
+    <div class="ms-pane img-teal mob-img"><img class="fitimg" data-box="148,387,649,1029" data-fill=".8,.84" src="assets/ecrans.png" alt="Les écrans de l'interface tactile de la station" loading="lazy"></div>
     <div class="ms-pane t-yel"><div class="ms-txt">
       <h3>Douchette pistolet de pulvérisation</h3>
       <p class="ms-sub">Eau, shampoing, solution antiparasites</p>
@@ -833,16 +836,36 @@ b.addEventListener('click',function(){var r=window.matchMedia('(prefers-reduced-
   onScroll(); if (cur < 0) set(0);
   requestAnimationFrame(function () { rails.forEach(function (r) { r.style.transition = ""; }); });
 
+  // Images cadrées pour que le sujet tienne entier et centré, quel que soit l'écran
+  function fitImgs() {
+    document.querySelectorAll(".ms img.fitimg").forEach(function (im) {
+      var pane = im.parentNode, pw = pane.offsetWidth, ph = pane.offsetHeight; if (!pw || !ph) return;
+      var b = im.getAttribute("data-box").split(",").map(Number), f = im.getAttribute("data-fill").split(",").map(Number);
+      var bw = b[2] - b[0], bh = b[3] - b[1], sc = Math.min(f[0] * pw / bw, f[1] * ph / bh);
+      im.style.width = (800 * sc) + "px"; im.style.height = (1116 * sc) + "px";
+      im.style.left = (pw / 2 - (b[0] + bw / 2) * sc) + "px"; im.style.top = (ph / 2 - (b[1] + bh / 2) * sc) + "px";
+    });
+  }
+  fitImgs(); window.addEventListener("resize", fitImgs); window.addEventListener("load", fitImgs);
   // Mousse qui continue de l'image de la douchette vers le bloc de gauche
   function drawFoam() {
-    var f = track.querySelector(".has-foam .foam"); if (!f) return;
-    var pane = f.parentNode, pw = pane.offsetWidth, ph = pane.offsetHeight;
-    var sc = Math.max(pw / 800, ph / 1116), vw = pw / sc, H = 300;
-    f.style.height = (H * sc) + "px";
-    var rnd = (function (seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; })(7);
-    var circ = '<circle cx="' + (vw - 10) + '" cy="39" r="26"/>', x = vw - 48;
-    while (x > -40) { var r = 20 + rnd() * 22; circ += '<circle cx="' + x.toFixed(1) + '" cy="' + (40 + r * .55 + rnd() * 6).toFixed(1) + '" r="' + r.toFixed(1) + '"/>'; x -= r * 1.25 + rnd() * 18; }
-    f.innerHTML = '<svg viewBox="0 0 ' + vw.toFixed(1) + ' ' + H + '" preserveAspectRatio="none"><g fill="#fff"><rect x="0" y="40" width="' + vw.toFixed(1) + '" height="' + (H - 40) + '"/>' + circ + '</g></svg>';
+    var fl = track.querySelector(".has-foam .foam"), dp = track.querySelector(".douche-pane"); if (!fl || !dp) return;
+    var fr = dp.querySelector(".foam-r"), pw = dp.offsetWidth, ph = dp.offsetHeight;
+    var sc = Math.min(pw / 800, ph / 860), gap = Math.max(0, pw - 800 * sc), H = 300, RS = 30;
+    var di = dp.querySelector("img.douche"); di.style.width = (800 * sc) + "px"; di.style.height = (1116 * sc) + "px";
+    function rnd(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+    function bumps(vw, r0, startX, endX, seed) { var r = rnd(seed), out = "", x = startX; while (x > endX) { var rr = 20 + r() * 22; out += '<circle cx="' + x.toFixed(1) + '" cy="' + (40 + rr * .55 + r() * 6).toFixed(1) + '" r="' + rr.toFixed(1) + '"/>'; x -= rr * 1.25 + r() * 18; } return out; }
+    function svg(vw, inner) { return '<svg viewBox="0 0 ' + vw.toFixed(2) + ' ' + H + '" preserveAspectRatio="none"><g fill="#fff"><rect x="0" y="40" width="' + vw.toFixed(2) + '" height="' + (H - 40) + '"/>' + inner + '</g></svg>'; }
+    var seam = '<circle cx="SEAMX" cy="52" r="' + RS + '"/>';
+    // bloc droit : espace à gauche de l'image
+    var gw = gap / sc;
+    fr.style.width = Math.ceil(gap + 2) + "px"; fr.style.height = (H * sc) + "px";
+    fr.innerHTML = svg(gw + 2 / sc, '<circle cx="' + (gw - 10).toFixed(1) + '" cy="39" r="26"/>' + bumps(gw, 0, gw - 48, 20, 11) + seam.replace("SEAMX", "0"));
+    // bloc gauche
+    var lw = fl.parentNode.offsetWidth / sc;
+    fl.style.height = (H * sc) + "px";
+    fl.innerHTML = svg(lw, seam.replace("SEAMX", lw.toFixed(2)) + bumps(lw, 0, lw - 45, -40, 7));
+    fl.parentNode.style.setProperty("--foam", (H * sc * .85) + "px");
   }
   drawFoam(); window.addEventListener("resize", drawFoam);
   window.addEventListener("scroll", onScroll, { passive: true });
